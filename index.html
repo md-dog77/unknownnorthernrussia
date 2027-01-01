@@ -1,530 +1,1964 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
-    <meta name="theme-color" content="#020c1b">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="format-detection" content="telephone=no">
-    <title>Unknown Northern Russia · плановые работы</title>
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="description" content="Unknown Northern Russia — детализированная карта Русского Севера для Euro Truck Simulator 2. Уникальные города, сложные трассы, реалистичные грузы. Официальный релиз 1.0.0.">
+  <meta name="keywords" content="ETS2, мод, карта, Русский Север, Unknown Northern Russia, грузовики, симулятор, скачать мод, 1.0.0">
+  <meta name="theme-color" content="#050b16">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="UNR | Unknown Northern Russia v1.0.0 — мод для ETS2">
+  <meta property="og:description" content="Исследуйте суровые просторы Русского Севера. Масштабная карта, уникальные грузы и атмосфера. Официальный релиз 1.0.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://i.postimg.cc/43WWj8PW/banners.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>UNR | Unknown Northern Russia — Мод для ETS2</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    
+  <link rel="shortcut icon" href="/assets/favicon.ICO" type="image/x-icon">
+  <link rel="icon" href="/assets/favicon.ICO" type="image/x-icon">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    
+  <link rel="preload" as="image" href="https://i.postimg.cc/43WWj8PW/banners.jpg" fetchpriority="high">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <style>
+    :root {
+      --bg: #050b16;
+      --bg-surface: #0b1426;
+      --bg-card: rgba(11, 20, 38, 0.78);
+      --accent: #38bdf8;
+      --accent-bright: #33e6ff;
+      --accent-indigo: #818cf8;
+      --accent-mint: #34d399;
+      --accent-pink: #f472b6;
+      --accent-gold: #fbbf24;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+      --glow: 0 0 36px rgba(56, 189, 248, 0.16);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+      --container: 1320px;
+      --pad: clamp(1rem, 4vw, 2.5rem);
+      --header-h: 74px;
+    }
 
-        :root {
-            --bg-dark: #020c1b;
-            --card-bg: rgba(10, 25, 47, 0.86);
-            --accent: #64ffda;
-            --accent-dim: #4fc3b0;
-            --text-light: #e2f0f7;
-            --text-dim: #cad2e5;
-            --border-glow: rgba(79, 195, 176, 0.35);
-            --transition-default: 0.2s ease;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 99px;
+      transition: background 0.35s var(--ease-smooth);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-        }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
 
-        body {
-            background: var(--bg-dark);
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
-            color: var(--text-light);
-            line-height: 1.4;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow-x: hidden;
-            margin: 0;
-            padding: 1rem;
-        }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
 
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
 
-        .bg-aura {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at 50% 38%, #000 32%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 32%, transparent 82%);
+      pointer-events: none;
+      z-index: -1;
+    }
 
-        .bg-aura::before,
-        .bg-aura::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.22;
-            will-change: transform;
-            transition: transform 0.4s ease;
-        }
+    .aurora-bg {
+      position: fixed;
+      inset: -16%;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 26%, rgba(51, 230, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 82% 20%, rgba(129, 140, 248, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 52% 86%, rgba(52, 211, 153, 0.08) 0%, transparent 42%);
+      filter: blur(60px);
+      animation: auroraDrift 28s ease-in-out infinite alternate;
+    }
 
-        .bg-aura::before {
-            width: 65vw;
-            height: 65vw;
-            background: #4fc3b0;
-            top: -25vh;
-            left: -20vw;
-            animation: floatGlow 24s infinite alternate ease-in-out;
-        }
+    @keyframes auroraDrift {
+      0%   { transform: translate3d(-1.5%, -1%, 0); }
+      100% { transform: translate3d(2%, 1.5%, 0); }
+    }
 
-        .bg-aura::after {
-            width: 75vh;
-            height: 75vh;
-            background: #64ffda;
-            bottom: -20vh;
-            right: -15vw;
-            animation: floatGlow 28s infinite alternate-reverse ease-in-out;
-            opacity: 0.18;
-        }
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      line-height: 1.16;
+      text-wrap: balance;
+    }
 
-        @keyframes floatGlow {
-            0% {
-                transform: translate(0, 0) scale(1);
-                opacity: 0.12;
-            }
-            100% {
-                transform: translate(6%, 9%) scale(1.25);
-                opacity: 0.26;
-            }
-        }
+    p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
 
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.35s var(--ease-smooth);
+    }
 
-        @media (prefers-reduced-motion: reduce) {
-            .bg-aura::before,
-            .bg-aura::after {
-                animation: none;
-                opacity: 0.1;
-                transform: none;
-            }
-            .icon-wrapper i {
-                animation: none;
-            }
-            .maintenance-card:hover {
-                transform: none;
-            }
-        }
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
 
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-bright), var(--accent-indigo), var(--accent-mint));
+      z-index: 1200;
+      transition: width 0.18s ease-out;
+    }
 
-        .maintenance-card {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            width: 100%;
-            margin: 0 auto;
-            background: var(--card-bg);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border-radius: clamp(1.5rem, 5vw, 2.5rem);
-            padding: clamp(1.5rem, 4vw, 2.8rem) clamp(1.2rem, 4vw, 2.2rem);
-            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border-glow);
-            transition: box-shadow 0.25s ease, transform 0.2s ease;
-            text-align: center;
-            border: 1px solid rgba(79, 195, 176, 0.3);
-        }
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      z-index: 1000;
+      background: rgba(5, 11, 22, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: height 0.45s var(--ease-smooth), background 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth);
+    }
 
+    .navbar.scrolled {
+      height: 66px;
+      background: rgba(5, 11, 22, 0.92);
+      border-bottom-color: rgba(56, 189, 248, 0.2);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
 
-        @media (hover: hover) and (pointer: fine) {
-            .maintenance-card:hover {
-                box-shadow: 0 30px 55px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--accent-dim);
-                transform: translateY(-3px);
-            }
-        }
+    .nav-container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.48rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+      transition: opacity 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+    }
 
-        .brand {
-            margin-bottom: 1rem;
-            display: flex;
-            justify-content: center;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-        .brand-name {
-            background: rgba(79, 195, 176, 0.18);
-            padding: 0.3rem 1.2rem;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: clamp(0.75rem, 3vw, 0.9rem);
-            color: #c0f5ec;
-            border: 0.5px solid var(--accent-dim);
-            letter-spacing: 0.2px;
-        }
-        .brand-name i {
-            margin-right: 6px;
-            color: var(--accent);
-        }
+    .logo:hover {
+      color: var(--accent-bright);
+    }
 
+    .logo-ver {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-bright);
+      background: rgba(51, 230, 255, 0.1);
+      border: 1px solid rgba(51, 230, 255, 0.28);
+      padding: 0.2rem 0.58rem;
+      border-radius: 99px;
+      transition: border-color 0.35s var(--ease-smooth), background 0.35s var(--ease-smooth);
+    }
 
-        .icon-wrapper {
-            display: inline-flex;
-            background: rgba(79, 195, 176, 0.12);
-            padding: clamp(0.8rem, 3vw, 1.4rem);
-            border-radius: 50%;
-            margin-bottom: 1.2rem;
-            backdrop-filter: blur(3px);
-            border: 1px solid rgba(100, 255, 218, 0.4);
-        }
+    .logo:hover .logo-ver {
+      border-color: var(--accent-bright);
+      background: rgba(51, 230, 255, 0.16);
+    }
 
-        .icon-wrapper i {
-            font-size: clamp(2.4rem, 8vw, 4rem);
-            color: var(--accent);
-            filter: drop-shadow(0 0 5px rgba(100, 255, 218, 0.4));
-            animation: subtlePulse 2.2s infinite ease;
-        }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.28rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 0.28rem;
+      border-radius: 99px;
+    }
 
-        @keyframes subtlePulse {
-            0% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.04); opacity: 1; filter: drop-shadow(0 0 6px #64ffda); }
-            100% { transform: scale(1); opacity: 0.9; }
-        }
+    .nav-link {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 0.52rem 0.96rem;
+      border-radius: 99px;
+      white-space: nowrap;
+      transition: color 0.35s var(--ease-smooth), background 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+    }
 
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+    }
 
-        h1 {
-            font-size: clamp(1.5rem, 6vw, 2.4rem);
-            font-weight: 700;
-            background: linear-gradient(135deg, #ffffff, var(--accent));
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.5rem;
-            line-height: 1.2;
-        }
+    .nav-link.active {
+      color: #050b16;
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      box-shadow: 0 0 18px rgba(51, 230, 255, 0.26);
+    }
 
-        .main-badge {
-            display: inline-block;
-            background: rgba(79, 195, 176, 0.18);
-            backdrop-filter: blur(2px);
-            padding: 0.4rem 1rem;
-            border-radius: 60px;
-            font-size: clamp(0.7rem, 3vw, 0.85rem);
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            color: var(--accent-dim);
-            border: 0.5px solid rgba(79, 195, 176, 0.5);
-            margin: 0.4rem 0 0.9rem;
-        }
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: border-color 0.35s var(--ease-smooth), background 0.35s var(--ease-smooth);
+    }
 
-        .hero-sub {
-            font-size: clamp(1.2rem, 5vw, 1.9rem);
-            font-weight: 700;
-            margin: 0.2rem 0 0.6rem;
-            color: #ccf6f0;
-            word-break: break-word;
-        }
+    .mobile-menu-btn:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
 
-        .hero-sub span {
-            color: var(--accent);
-            border-bottom: 2px dotted var(--accent-dim);
-            display: inline-block;
-        }
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--header-h) + 2.25rem) 0 3.5rem;
+      background-color: var(--bg);
+      background-image: url('https://i.postimg.cc/43WWj8PW/banners.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      isolation: isolate;
+    }
 
-        .description {
-            font-size: clamp(0.9rem, 3.5vw, 1.05rem);
-            line-height: 1.5;
-            color: var(--text-dim);
-            margin: 1rem 0 1rem;
-            font-weight: 400;
-            max-width: 92%;
-            margin-left: auto;
-            margin-right: auto;
-        }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(5, 11, 22, 0.36) 0%, rgba(5, 11, 22, 0.8) 68%, var(--bg) 100%),
+        linear-gradient(to bottom, rgba(5, 11, 22, 0.48) 0%, transparent 26%, var(--bg) 100%);
+      z-index: 1;
+    }
 
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: clamp(2.2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+      background: linear-gradient(160deg, rgba(10, 19, 36, 0.72), rgba(5, 11, 22, 0.62));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      animation: heroFade 1.1s var(--ease-smooth) both;
+      transition: border-color 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+    }
 
-        .status-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(0.8rem, 3vw, 1.2rem);
-            flex-wrap: wrap;
-            margin: 1.2rem 0 0.5rem;
-        }
+    .hero-content:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+      box-shadow: var(--shadow-lg), 0 0 44px rgba(56, 189, 248, 0.12);
+    }
 
-        .status-chip {
-            background: rgba(10, 25, 47, 0.8);
-            border-radius: 60px;
-            padding: 0.55rem 1.2rem;
-            font-size: clamp(0.75rem, 3vw, 0.85rem);
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            border: 1px solid rgba(79, 195, 176, 0.45);
-            color: #c7e9ff;
-            backdrop-filter: blur(2px);
-            white-space: nowrap;
-        }
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.46rem 1.18rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-mint);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      margin-bottom: 1.5rem;
+    }
 
-        @media (max-width: 480px) {
-            .status-chip {
-                padding: 0.45rem 1rem;
-            }
-        }
+    .release-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      animation: gentlePulse 3.2s ease-in-out infinite;
+    }
 
-        .status-chip i {
-            color: var(--accent-dim);
-            font-size: 0.9rem;
-        }
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.95; }
+      50%      { opacity: 0.35; }
+    }
 
-        .blinking-dot {
-            width: 10px;
-            height: 10px;
-            background-color: var(--accent);
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 6px var(--accent);
-            animation: blink 1.2s infinite;
-        }
+    .hero h1 {
+      font-size: clamp(2.05rem, 6.8vw, 4.55rem);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      background: linear-gradient(108deg, #ffffff 12%, #bae6fd 52%, var(--accent-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.05rem;
+    }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; transform: scale(1);}
-            50% { opacity: 0.4; transform: scale(0.85);}
-        }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.1vw, 1.28rem);
+      color: rgba(241, 245, 249, 0.88);
+      max-width: 680px;
+      margin: 0 auto 2.25rem;
+    }
 
-  
-        .message-emphasis {
-            background: rgba(100, 255, 218, 0.08);
-            border-radius: 2rem;
-            padding: 0.85rem 1.2rem;
-            margin: 1.3rem 0 0.2rem;
-            font-weight: 500;
-            display: inline-block;
-            width: auto;
-            backdrop-filter: blur(2px);
-            border: 0.5px solid rgba(100, 255, 218, 0.35);
-            font-size: clamp(0.85rem, 3vw, 0.95rem);
-            line-height: 1.4;
-        }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 2.4rem;
+    }
 
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 1.15rem 0.75rem;
+      border-radius: var(--radius-md);
+      background: rgba(5, 11, 22, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), background 0.45s var(--ease-smooth);
+    }
 
-        .support-note {
-            margin-top: 1.8rem;
-            border-top: 1px solid rgba(79, 195, 176, 0.25);
-            padding-top: 1.3rem;
-            font-size: clamp(0.8rem, 3vw, 0.9rem);
-            display: flex;
-            justify-content: center;
-            gap: clamp(0.6rem, 3vw, 1rem);
-            flex-wrap: wrap;
-        }
+    .stat-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      background: rgba(56, 189, 248, 0.08);
+    }
 
-        .support-note a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.2s;
-            border-bottom: 1px dashed transparent;
-            padding: 0.4rem 0.2rem;
-            display: inline-block;
-            min-height: 44px;       
-            line-height: 1.3;
-        }
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.6rem, 3.8vw, 2.5rem);
+      font-weight: 900;
+      color: var(--accent-bright);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
 
-        .support-note a:hover {
-            color: #ffffff;
-            border-bottom-color: var(--accent-dim);
-        }
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
 
+    .btn-group {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
 
-        @media (max-width: 480px) {
-            .support-note span:not(:first-child):not(:last-child) {
-                display: none; 
-            }
-            .support-note {
-                gap: 0.8rem;
-                flex-direction: column;
-                align-items: center;
-            }
-            .support-note a {
-                white-space: normal;
-                word-break: break-word;
-            }
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.92rem 1.9rem;
+      border-radius: 99px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth), background 0.4s var(--ease-smooth), color 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
+    }
 
-        .footer-meta {
-            margin-top: 1.8rem;
-            font-size: clamp(0.65rem, 2.8vw, 0.75rem);
-            color: #4c6f9c;
-            letter-spacing: 0.3px;
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+    .btn:active { transform: translateY(0); }
 
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 100%);
+      color: #050b16;
+      box-shadow: 0 8px 24px rgba(51, 230, 255, 0.22);
+    }
 
-        @media (min-width: 768px) and (max-width: 1024px) {
-            .maintenance-card {
-                max-width: 720px;
-            }
-            .description {
-                max-width: 85%;
-            }
-        }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(51, 230, 255, 0.34);
+    }
 
-        @media (min-width: 1400px) {
-            .maintenance-card {
-                max-width: 880px;
-                padding: 2.8rem 2.5rem;
-            }
-            .description {
-                max-width: 80%;
-            }
-        }
+    .btn-donate {
+      background: linear-gradient(135deg, #f472b6 0%, #818cf8 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(244, 114, 182, 0.24);
+    }
 
+    .btn-donate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(244, 114, 182, 0.38);
+    }
 
-        @media (max-width: 360px) {
-            body {
-                padding: 0.6rem;
-            }
-            .status-chip {
-                white-space: normal;
-                word-break: keep-all;
-            }
-            .brand-name {
-                font-size: 0.7rem;
-            }
-            .icon-wrapper {
-                padding: 0.7rem;
-            }
-        }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      backdrop-filter: blur(10px);
+    }
 
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent-bright);
+      color: #fff;
+    }
 
-        body, .maintenance-card, .bg-aura {
-            overflow-x: hidden;
-        }
+    .section {
+      padding: clamp(4.2rem, 8.2vw, 6.8rem) 0;
+      position: relative;
+    }
 
+    .section + .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, 86%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.18), transparent);
+    }
 
-        img, svg, i {
-            max-width: 100%;
-            vertical-align: middle;
-        }
-    </style>
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3.1rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4.4vw, 2.9rem);
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s var(--ease-smooth), transform 0.9s var(--ease-smooth);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: linear-gradient(155deg, rgba(18, 33, 60, 0.72), rgba(7, 14, 28, 0.88));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.1rem 1.85rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-bright), var(--accent-indigo), transparent);
+      opacity: 0;
+      transition: opacity 0.5s var(--ease-smooth);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-lg), var(--glow);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      margin-bottom: 1.3rem;
+      transition: border-color 0.45s var(--ease-smooth), background 0.45s var(--ease-smooth);
+    }
+
+    .card:hover .card-icon {
+      border-color: var(--accent-bright);
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .card h3 {
+      font-size: 1.22rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      transition: color 0.4s var(--ease-smooth);
+    }
+
+    .card:hover h3 { color: var(--accent-bright); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: border-color 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
+    }
+
+    .gallery-item:hover {
+      border-color: var(--accent-bright);
+      box-shadow: var(--shadow-lg), 0 0 28px rgba(51, 230, 255, 0.18);
+      transform: translateY(-3px);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s var(--ease-smooth), filter 0.6s var(--ease-smooth);
+    }
+
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.045);
+      filter: saturate(1.06);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: rgba(5, 11, 22, 0.5);
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-smooth);
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-zoom {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #050b16;
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      font-size: 1.2rem;
+    }
+
+    .gallery-caption {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .gallery-item:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .team-member {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem 1.75rem;
+    }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .member-role {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .member-name {
+      font-size: 1.24rem;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .member-desc {
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .member-social {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .team-member.creator-highlight {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.14) 0%, rgba(129, 140, 248, 0.12) 52%, rgba(7, 14, 28, 0.92) 100%);
+      border-color: rgba(51, 230, 255, 0.5);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 0 34px rgba(51, 230, 255, 0.14);
+    }
+
+    .team-member.creator-highlight::before {
+      opacity: 1;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-bright), var(--accent-indigo), var(--accent-mint));
+    }
+
+    .team-member.creator-highlight:hover {
+      border-color: var(--accent-bright);
+      box-shadow: var(--shadow-lg), 0 0 42px rgba(51, 230, 255, 0.24);
+    }
+
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #050b16;
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent-mint));
+      padding: 0.24rem 0.68rem;
+      border-radius: 99px;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-smooth), background 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth);
+    }
+
+    .social-link svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      background: var(--accent-bright);
+      color: #050b16;
+      border-color: var(--accent-bright);
+    }
+
+    .donate-shell {
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.09) 0%, rgba(129, 140, 248, 0.08) 48%, rgba(7, 14, 28, 0.9) 100%);
+      border: 1px solid rgba(244, 114, 182, 0.32);
+      border-radius: var(--radius-xl);
+      padding: clamp(2.3rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .donate-shell:hover { border-color: rgba(244, 114, 182, 0.52); }
+    .donate-shell:hover h2 { color: #fff; }
+
+    .donate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.48rem 1.3rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+      background: rgba(244, 114, 182, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.38);
+      margin-bottom: 1.35rem;
+    }
+
+    .donate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin: 2.3rem 0;
+    }
+
+    .donate-item {
+      padding: 1.75rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: rgba(5, 11, 22, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth), background 0.4s var(--ease-smooth);
+    }
+
+    .donate-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(244, 114, 182, 0.42);
+      background: rgba(244, 114, 182, 0.06);
+    }
+
+    .donate-item i {
+      font-size: 1.85rem;
+      color: var(--accent-pink);
+      margin-bottom: 0.85rem;
+    }
+
+    .donate-item h4 {
+      color: #fff;
+      margin-bottom: 0.4rem;
+      font-size: 1.04rem;
+    }
+
+    .donate-item p { font-size: 0.92rem; }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 480px));
+      justify-content: center;
+      gap: 1.7rem;
+    }
+
+    .download-card {
+      text-align: center;
+      padding: 2.6rem 2rem;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .download-card .card-icon {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .download-card.featured {
+      border-color: rgba(51, 230, 255, 0.52);
+      background: linear-gradient(165deg, rgba(16, 36, 66, 0.86), rgba(6, 12, 24, 0.93));
+      box-shadow: var(--shadow-lg), 0 0 34px rgba(51, 230, 255, 0.12);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.35rem 1.15rem;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #050b16;
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent-mint));
+      box-shadow: 0 6px 20px rgba(51, 230, 255, 0.28);
+      white-space: nowrap;
+    }
+
+    .download-info {
+      margin: 1.55rem 0 1.9rem;
+      padding: 1.15rem 1.3rem;
+      border-radius: var(--radius-sm);
+      background: rgba(5, 11, 22, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: left;
+      flex: 1;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.52rem 0.25rem;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
+      font-size: 0.94rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-row span { color: var(--text-muted); }
+    .info-row strong { color: #fff; font-weight: 700; }
+
+    .mirror-note {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .mirror-note strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .mirror-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .mirror-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 0.28rem 0.68rem;
+      border-radius: 99px;
+    }
+
+    .install-hint-bar {
+      margin-top: 2rem;
+      padding: 1.15rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: rgba(11, 20, 38, 0.75);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      transition: border-color 0.35s var(--ease-smooth);
+    }
+
+    .install-hint-bar:hover {
+      border-color: var(--border-hover);
+    }
+
+    .footer {
+      background: #030711;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 4.3rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer h4 {
+      font-size: 1.04rem;
+      color: #fff;
+      margin-bottom: 1.05rem;
+    }
+
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: 0.62rem; }
+
+    .footer a,
+    .footer-action {
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .footer a:hover,
+    .footer-action:hover {
+      color: var(--accent-bright);
+      transform: translateX(3px);
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+      margin-top: 1.3rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 1.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: rgba(148, 163, 184, 0.74);
+    }
+
+    .footer-version {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(7, 14, 28, 0.88);
+      backdrop-filter: blur(12px);
+      color: var(--accent-bright);
+      font-size: 1.08rem;
+      cursor: pointer;
+      z-index: 900;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-smooth), transform 0.4s var(--ease-smooth), background 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--accent-bright);
+      color: #050b16;
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(11, 20, 38, 0.96);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #fff;
+      padding: 0.75rem 1.35rem;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 2500;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.35s var(--ease-smooth), transform 0.4s var(--ease-smooth);
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(3, 7, 17, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--ease-smooth), visibility 0.4s var(--ease-smooth);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 1180px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.98);
+      transition: transform 0.45s var(--ease-smooth);
+    }
+
+    .modal-overlay.active .modal-content { transform: scale(1); }
+
+    .modal-img-wrap {
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .modal-img-wrap.zoomed { cursor: zoom-out; }
+
+    .modal-image {
+      width: 100%;
+      max-height: 74vh;
+      min-height: 36vh;
+      object-fit: contain;
+      transition: transform 0.55s var(--ease-smooth);
+      user-select: none;
+    }
+
+    .modal-img-wrap.zoomed .modal-image { transform: scale(1.65); }
+
+    .modal-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding: 1rem 1.35rem;
+      background: #050b16;
+    }
+
+    .modal-controls .btn {
+      padding: 0.62rem 1.2rem;
+      font-size: 0.84rem;
+    }
+
+    #modalCounter {
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.12em;
+      color: #fff;
+      padding: 0.38rem 0.95rem;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      padding: 0.62rem 1.3rem;
+      border-radius: 99px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.35s var(--ease-smooth);
+    }
+
+    .modal-close:hover { background: #f43f5e; }
+
+    .guide-modal-card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 2.3rem);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .guide-steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 1.3rem 0 1.6rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .guide-steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(5, 11, 22, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .guide-steps li::before {
+      content: counter(step);
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 99px;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #050b16;
+      background: var(--accent-bright);
+    }
+
+    .guide-steps strong { color: #fff; }
+
+    @media (max-width: 1080px) {
+      .nav-link { font-size: 0.82rem; padding: 0.46rem 0.82rem; }
+    }
+
+    @media (max-width: 992px) {
+      .hero { background-attachment: scroll; }
+      .mobile-menu-btn { display: grid; place-items: center; }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: var(--pad);
+        right: var(--pad);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+        padding: 0.8rem;
+        border-radius: var(--radius-md);
+        background: rgba(7, 14, 28, 0.97);
+        border: 1px solid rgba(56, 189, 248, 0.24);
+        box-shadow: var(--shadow-lg);
+        opacity: 0;
+        transform: translateY(-6px);
+        pointer-events: none;
+        transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+      }
+
+      .nav-links.active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .nav-link {
+        text-align: center;
+        padding: 0.78rem 1rem;
+        font-size: 0.94rem;
+      }
+
+      .donate-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid,
+      .download-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+      .btn-group { flex-direction: column; }
+      .btn-group .btn { width: 100%; }
+      .install-hint-bar { flex-direction: column; align-items: flex-start; }
+      .footer-bottom { justify-content: center; text-align: center; }
+      .back-to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --header-h: 66px; }
+      .logo { font-size: 1.28rem; }
+      .card, .team-member { padding: 1.65rem 1.3rem; }
+      .modal-controls { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .aurora-bg { animation: none; }
+    }
+  </style>
 </head>
+
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="aurora-bg" aria-hidden="true"></div>
 
-<div class="bg-aura"></div>
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <span>UNR</span>
+        <span class="logo-ver">v1.0.0</span>
+      </a>
 
-<div class="maintenance-card">
-    <div class="brand">
-        <div class="brand-name">
-            <i class="fas fa-map-marked-alt"></i> Unknown Northern Russia (UNR map)
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Главная</a>
+        <a href="#about" class="nav-link">О моде</a>
+        <a href="#gallery" class="nav-link">Галерея</a>
+        <a href="#team" class="nav-link">Команда</a>
+        <a href="#donate" class="nav-link">Поддержать</a>
+        <a href="#download" class="nav-link">Скачать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="release-pill">
+            <span class="release-dot"></span>
+            Официальный релиз • Версия 1.0.0
+          </div>
+          <h1>Unknown Northern Russia</h1>
+          <p class="hero-subtitle">Исследуйте суровые просторы Русского Севера в Euro Truck Simulator 2</p>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number" data-count="16" data-suffix="+">16+</div>
+              <div class="stat-label">Городов</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">1:19</div>
+              <div class="stat-label">Масштаб</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="620" data-suffix="+">620+</div>
+              <div class="stat-label">Км дорог</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="9" data-suffix="+">9+</div>
+              <div class="stat-label">Грузов</div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <a href="#download" class="btn btn-primary"><i class="fas fa-download"></i> Скачать v1.0.0</a>
+            <a href="#donate" class="btn btn-secondary"><i class="fas fa-heart"></i> Поддержать проект</a>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div class="icon-wrapper">
-        <i class="fas fa-tools"></i>
-    </div>
-
-    <div class="main-badge">
-        <i class="fas fa-hourglass-half" style="margin-right: 6px;"></i> ВРЕМЕННЫЕ ТЕХНИЧЕСКИЕ РАБОТЫ
-    </div>
-
-    <h1>Сайт UNR временно недоступен</h1>
-
-    <div class="hero-sub">
-        <span>Скоро всё сделаем!</span>
-    </div>
-
-    <p class="description">
-        В связи с <strong>временными техническими работами</strong> сайт UNR map приостановлен.  
-        Мы уже занимаемся обновлением инфраструктуры, чтобы всё работало стабильно и быстро.  
-        Приносим извинения за неудобства — совсем скоро вы снова сможете скачивать наш мод.
-    </p>
-
-    <div class="status-row">
-        <div class="status-chip">
-            <span class="blinking-dot"></span>
-            <span>Активные работы</span>
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Обзор модификации</span>
+          <h2 class="section-title">О моде и особенности</h2>
+          <p class="section-desc">Всё ключевое о карте Unknown Northern Russia — от масштаба и городов до уникальных грузов и сложных трасс.</p>
         </div>
-        <div class="status-chip">
-            <i class="fas fa-clock"></i>
-            <span>Скоро вернёмся</span>
+
+        <div class="features-grid">
+          <div class="card reveal">
+            <div class="card-icon">🗺️</div>
+            <h3>Детализированная карта</h3>
+            <p>Масштаб 1:19, проработанные города и уникальные ландшафты Русского Севера.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">🏙️</div>
+            <h3>Аутентичные города</h3>
+            <p>16+ населённых пунктов с архитектурой и атмосферой северных регионов.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">🚛</div>
+            <h3>Уникальные грузы</h3>
+            <p>Специализированные грузы: лес, руда, техника для суровых условий.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">🛣️</div>
+            <h3>Сложные трассы</h3>
+            <p>Гравийные дороги, горные перевалы и ледяные участки.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">⚙️</div>
+            <h3>Постоянные обновления</h3>
+            <p>Активная поддержка, новые города и улучшения каждый квартал.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Скриншоты из игры</span>
+          <h2 class="section-title">Галерея Северной России</h2>
+          <p class="section-desc">Наведите на кадр для предпросмотра или нажмите, чтобы открыть на весь экран с приближением.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item reveal" data-index="0" tabindex="0" role="button" aria-label="Открыть скриншот 1">
+            <img class="gallery-img" src="https://i.postimg.cc/Hk7nNFpm/photo-2027-01-01-19-03-51.jpg" alt="Скриншот 1" loading="lazy" decoding="async" width="1600" height="900">
+            <div class="gallery-overlay">
+              <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+              <span class="gallery-caption">Открыть кадр 1</span>
+            </div>
+          </div>
+          <div class="gallery-item reveal" data-index="1" tabindex="0" role="button" aria-label="Открыть скриншот 2">
+            <img class="gallery-img" src="https://i.postimg.cc/ZqtnzjRF/photo-2027-01-01-19-03-51-(2).jpg" alt="Скриншот 2" loading="lazy" decoding="async" width="1600" height="900">
+            <div class="gallery-overlay">
+              <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+              <span class="gallery-caption">Открыть кадр 2</span>
+            </div>
+          </div>
+          <div class="gallery-item reveal" data-index="2" tabindex="0" role="button" aria-label="Открыть скриншот 3">
+            <img class="gallery-img" src="https://i.postimg.cc/vmrBY9xF/photo-2027-01-01-19-03-51-(3).jpg" alt="Скриншот 3" loading="lazy" decoding="async" width="1600" height="900">
+            <div class="gallery-overlay">
+              <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+              <span class="gallery-caption">Открыть кадр 3</span>
+            </div>
+          </div>
+          <div class="gallery-item reveal" data-index="3" tabindex="0" role="button" aria-label="Открыть скриншот 4">
+            <img class="gallery-img" src="https://i.postimg.cc/SQtxM2BR/screenshot4.png" alt="Скриншот 4" loading="lazy" decoding="async" width="1600" height="900">
+            <div class="gallery-overlay">
+              <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+              <span class="gallery-caption">Открыть кадр 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Авторы проекта</span>
+          <h2 class="section-title">Наша команда</h2>
+          <p class="section-desc">Люди, которые создают карту Unknown Northern Russia и поддерживают её инфраструктуру.</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="card team-member reveal">
+            <div>
+              <div class="member-top">
+                <span class="member-role">Ведущий разработчик</span>
+              </div>
+              <h3 class="member-name">Максим Васильев</h3>
+              <p class="member-desc">Создатель карты, главный архитектор виртуального мира и генеральный координатор проекта.</p>
+            </div>
+            <div class="member-social">
+              <a href="https://vk.ru/makson41ksss" class="social-link" target="_blank" rel="noopener" aria-label="VK Максима Васильева">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.112c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="card team-member reveal">
+            <div>
+              <div class="member-top">
+                <span class="member-role">3D-моделлер</span>
+              </div>
+              <h3 class="member-name">Адриан Синько</h3>
+              <p class="member-desc">Моделирование уникальных зданий, префабов и аутентичных объектов окружения для северных регионов.</p>
+            </div>
+            <div class="member-social">
+              <a href="https://vk.ru/nighthawka" class="social-link" target="_blank" rel="noopener" aria-label="VK Адриана Синько">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.112c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="card team-member reveal">
+            <div>
+              <div class="member-top">
+                <span class="member-role">Разработчик</span>
+              </div>
+              <h3 class="member-name">Артём Пастернак</h3>
+              <p class="member-desc">Разработчик карты UNR. Помощь в оптимизации и устранении технических недочётов.</p>
+            </div>
+            <div class="member-social">
+              <a href="https://vk.ru/hantovich" class="social-link" target="_blank" rel="noopener" aria-label="VK Артёма Пастернака">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.112c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="card team-member reveal">
+            <div>
+              <div class="member-top">
+                <span class="member-role">Разработчик</span>
+              </div>
+              <h3 class="member-name">Ярослав Вакулин</h3>
+              <p class="member-desc">Разработчик карты UNR. Помощь в проектировании дорожной сети и исправлении багов окружения.</p>
+            </div>
+            <div class="member-social">
+              <a href="https://vk.ru/id620997234" class="social-link" target="_blank" rel="noopener" aria-label="VK Ярослава Вакулина">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.112c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="card team-member creator-highlight reveal">
+            <div>
+              <div class="member-top">
+                <span class="member-role">Веб-разработчик</span>
+                <span class="creator-badge"><i class="fas fa-code"></i> Создатель сайта</span>
+              </div>
+              <h3 class="member-name">Максим HUANANZHI</h3>
+              <p class="member-desc">Архитектура, дизайн и техническая реализация этого сайта: адаптивность, плавные анимации и UX-интерфейсы проекта.</p>
+            </div>
+            <div class="member-social">
+              <a href="https://github.com/md-dog77" class="social-link" target="_blank" rel="noopener" aria-label="GitHub Максима"><i class="fab fa-github"></i></a>
+              <a href="https://t.me/HUANANZHI" class="social-link" target="_blank" rel="noopener" aria-label="Telegram Максима">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.12.098.153.23.168.322.016.093.036.304.02.469z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="section">
+      <div class="container">
+        <div class="card donate-shell reveal">
+          <span class="donate-badge"><i class="fas fa-heart"></i> Поддержка проекта • Донат</span>
+          <h2 class="section-title" style="margin-bottom: 0.9rem;">Помогите развивать UNR</h2>
+          <p class="section-desc" style="max-width: 650px; margin: 0 auto;">Модификация создаётся силами команды и распространяется бесплатно. Любой донат напрямую помогает выпускать новые города, дороги и обновления.</p>
+
+          <div class="donate-grid">
+            <div class="donate-item">
+              <i class="fas fa-map-marked-alt"></i>
+              <h4>Новые территории</h4>
+              <p>Ускорение работы над новыми северными городами, трассами и 3D-объектами.</p>
+            </div>
+            <div class="donate-item">
+              <i class="fas fa-server"></i>
+              <h4>Хостинг и ресурсы</h4>
+              <p>Оплата стабильных ссылок, инфраструктуры и инструментов для сборки обновлений.</p>
+            </div>
+            <div class="donate-item">
+              <i class="fas fa-hands-helping"></i>
+              <h4>Мотивация команды</h4>
+              <p>Ваша поддержка показывает, что проект нужен и важен для сообщества ETS2.</p>
+            </div>
+          </div>
+
+          <a href="https://goga.zone/u/unrmap" target="_blank" rel="noopener" class="btn btn-donate">
+            <i class="fas fa-heart"></i> Поддержать на goga.zone
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Релизная сборка</span>
+          <h2 class="section-title">Скачать мод</h2>
+          <p class="section-desc">Прямая загрузка или альтернативное зеркало — выберите удобный способ.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="card download-card featured reveal">
+            <span class="popular-badge">Релиз v1.0.0</span>
+            <div class="card-icon">⬇️</div>
+            <h3>Прямая загрузка</h3>
+            <p>Стабильная актуальная версия с основного хранилища</p>
+            <div class="download-info">
+              <div class="info-row"><span>Версия:</span> <strong>1.0.0 (Релиз)</strong></div>
+              <div class="info-row"><span>Размер:</span> <strong>61.32 MB</strong></div>
+              <div class="info-row"><span>Источник:</span> <strong>Modsfire</strong></div>
+            </div>
+            <a href="https://modsfire.com/ar1i2lLx3ase2En" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+              <i class="fas fa-download"></i> Скачать сейчас
+            </a>
+          </div>
+
+          <div class="card download-card reveal">
+            <div class="card-icon">🌐</div>
+            <h3>TruckyMods (Зеркало)</h3>
+            <p>Загрузка с внешнего сайта-зеркала</p>
+            <div class="download-info">
+              <p class="mirror-note">
+                Файл размещён на <strong>внешнем сайте</strong> — при переходе вы покинете этот домен и скачаете сборку со стороннего зеркала.
+              </p>
+              <p class="mirror-note" style="margin-top: 0.7rem;">
+                Перед запуском профиля убедитесь, что версия игры совпадает с релизом <strong>1.0.0</strong>, а архив помещён в папку <code>mod</code> с нужным приоритетом.
+              </p>
+              <div class="mirror-tags">
+                <span class="mirror-tag">Внешний источник</span>
+                <span class="mirror-tag">ETS2 v1.0.0</span>
+              </div>
+            </div>
+            <a href="https://truckymods.io/euro-truck-simulator-2/maps/unknown-northern-russia-773267" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%;">
+              <i class="fas fa-external-link-alt"></i> Перейти на зеркало
+            </a>
+          </div>
+        </div>
+
+        <div class="install-hint-bar reveal">
+          <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
+            <i class="fas fa-list-check" style="color: var(--accent-bright); font-size: 1.2rem;"></i>
+            <div>
+              <strong style="color: #fff; font-size: 0.96rem;">Нужна быстрая памятка по установке и порядку модов?</strong>
+              <p style="font-size: 0.88rem;">Краткий чек-лист перед запуском профиля в ETS2.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="openGuideBtn" style="padding: 0.65rem 1.35rem; font-size: 0.86rem;">
+            Открыть памятку
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">UNR</div>
+          <p style="max-width: 340px;">Неофициальная фанатская модификация для Euro Truck Simulator 2. Все права на игру принадлежат SCS Software.</p>
+          <div class="footer-social">
+            <a href="https://vk.ru/unknownnorthernrussiaets2" class="social-link" target="_blank" rel="noopener" aria-label="VK">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.112c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
+            </a>
+            <a href="https://t.me/unknownnorthernrussiaets2" class="social-link" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.12.098.153.23.168.322.016.093.036.304.02.469z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">О моде</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#team">Команда</a></li>
+            <li><a href="#donate">Поддержать</a></li>
+            <li><a href="#download">Скачать</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="https://vk.ru/makson41ksss" target="_blank" rel="noopener">Написать вопрос</a></li>
+            <li><a href="https://vk.ru/im?sel=-243099303" target="_blank" rel="noopener">Тех. поддержка</a></li>
+            <li>
+              <button type="button" class="footer-action" id="copyEmailBtn">
+                <i class="far fa-copy"></i> Скопировать Email
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2027 Unknown Northern Russia [ETS2]. Все права защищены.</span>
+        <span class="footer-version">Версия сайта 3.0 • Релиз мода 1.0.0</span>
+      </div>
     </div>
+  </footer>
 
-    <div class="message-emphasis">
-        <i class="fas fa-heart" style="color: #64ffda; margin-right: 8px;"></i> 
-        Сделаем всё возможное, чтобы Unknown Northern Russia снова работал без сбоев. Спасибо за понимание!
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Наверх">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Просмотр скриншотов">
+    <div class="modal-content">
+      <div class="modal-img-wrap" id="modalImgWrap" title="Нажмите, чтобы приблизить или отдалить">
+        <img alt="Просмотр скриншота" class="modal-image" id="modalImage">
+      </div>
+      <div class="modal-controls">
+        <div style="display: flex; gap: 0.65rem;">
+          <button class="btn btn-secondary" id="modalPrev" aria-label="Предыдущее фото"><i class="fas fa-chevron-left"></i> Назад</button>
+          <button class="btn btn-secondary" id="modalNext" aria-label="Следующее фото">Вперёд <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <span id="modalCounter">1 / 4</span>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i> Закрыть</button>
+      </div>
     </div>
+  </div>
 
-    <div class="support-note">
-        <span><i class="far fa-envelope"></i> <a href="mailto:northernrussiaunknown@gmail.com" aria-label="Написать на почту">northernrussiaunknown@gmail.com</a></span>
-        <span>•</span>
-        <span><i class="fab fa-telegram-plane"></i> <a href="#" aria-label="Телеграм канал проекта">@unknownnorthernrussiaets2</a></span>
-        <span>•</span>
-        <span><i class="fas fa-sync-alt"></i> <span style="color:#c7e9ff;">Технические работы</span></span>
+  <div class="modal-overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-label="Памятка по установке мода">
+    <div class="guide-modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+        <h3 style="color: #fff; font-size: 1.25rem;">Установка и порядок модов</h3>
+        <button type="button" class="modal-close" id="guideClose"><i class="fas fa-times"></i></button>
+      </div>
+      <ol class="guide-steps">
+        <li><div><strong>Скачайте архив</strong> с ModsFire или внешнего зеркала и проверьте его целостность.</div></li>
+        <li><div><strong>Скопируйте файлы</strong> в папку <code>Documents/Euro Truck Simulator 2/mod</code>.</div></li>
+        <li><div><strong>Активируйте в менеджере модов</strong> и поставьте карту UNR выше совместимых аддонов.</div></li>
+        <li><div><strong>Выберите модуль карты</strong> при создании нового профиля (если требуется для вашего набора карт).</div></li>
+      </ol>
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-primary" id="guideDone" style="padding: 0.68rem 1.5rem; font-size: 0.88rem;">Понятно</button>
+      </div>
     </div>
+  </div>
 
-    <div class="footer-meta">
-        <span>© 2026 Unknown Northern Russia</span>
-        <span>•</span>
-        <span><i class="far fa-clock"></i> <span id="liveTimestamp">--:--:--</span></span>
-        <span>•</span>
-        <span>Сделаем всё</span>
-    </div>
-</div>
+  <script>
+    (function () {
+      'use strict';
 
-<script>
-    (function() {
+      const navbar = document.getElementById('navbar');
+      const progress = document.getElementById('scrollProgress');
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+      const navLinkEls = document.querySelectorAll('.nav-link');
+      const backToTop = document.getElementById('backToTop');
+      const toast = document.getElementById('toast');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
 
-        const timestampSpan = document.getElementById('liveTimestamp');
-        if (timestampSpan) {
-            function updateTime() {
-                const now = new Date();
+      let toastTimer = null;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
 
-                const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                timestampSpan.textContent = timeStr;
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
+          const email = 'northernrussiaunknown@gmail.com';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(email);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = email;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
             }
-            updateTime();
-            setInterval(updateTime, 1000);
+            showToast('Email скопирован: ' + email);
+          } catch {
+            showToast('Email: ' + email);
+          }
+        });
+      }
+
+      function setMobileMenu(open) {
+        navLinks.classList.toggle('active', open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+        const icon = mobileBtn.querySelector('i');
+        if (icon) {
+          icon.classList.replace(open ? 'fa-bars' : 'fa-times', open ? 'fa-times' : 'fa-bars');
         }
+      }
 
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenu(!navLinks.classList.contains('active'));
+      });
 
-        if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-            document.body.classList.add('touch-device');
-
-            const style = document.createElement('style');
-            style.textContent = `.touch-device .maintenance-card:hover { transform: none !important; }`;
-            document.head.appendChild(style);
+      document.addEventListener('click', (e) => {
+        if (
+          navLinks.classList.contains('active') &&
+          !navLinks.contains(e.target) &&
+          !mobileBtn.contains(e.target)
+        ) {
+          setMobileMenu(false);
         }
+      });
 
+      navLinkEls.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 992) setMobileMenu(false);
+        });
+      });
 
-        const isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-        if (isiOS && parseFloat(/OS (\d+)_/.exec(navigator.userAgent)?.[1] || '12') < 13) {
-            const card = document.querySelector('.maintenance-card');
-            if (card) {
-                card.style.backgroundColor = 'rgba(10, 25, 47, 0.95)';
-                card.style.backdropFilter = 'none';
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 992) setMobileMenu(false);
+      });
+
+      function revealVisible() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.96) {
+            el.classList.add('is-visible');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        navbar.classList.toggle('scrolled', y > 40);
+        backToTop.classList.toggle('show', y > 420);
+        const doc = document.documentElement;
+        const total = doc.scrollHeight - doc.clientHeight;
+        progress.style.width = (total > 0 ? (y / total) * 100 : 0) + '%';
+        revealVisible();
+      }, { passive: true });
+
+      window.addEventListener('load', revealVisible);
+      setTimeout(revealVisible, 220);
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const sections = document.querySelectorAll('section[id]');
+      if ('IntersectionObserver' in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinkEls.forEach((l) => {
+                l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+              });
             }
+          });
+        }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+        sections.forEach((s) => spy.observe(s));
+      }
+
+      document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1400;
+        const start = performance.now();
+        function tick(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 2.5);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (t < 1) requestAnimationFrame(tick);
         }
+        requestAnimationFrame(tick);
+      });
+
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalImgWrap = document.getElementById('modalImgWrap');
+      const modalImg = document.getElementById('modalImage');
+      const modalPrev = document.getElementById('modalPrev');
+      const modalNext = document.getElementById('modalNext');
+      const modalClose = document.getElementById('modalClose');
+      const modalCounter = document.getElementById('modalCounter');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const images = Array.from(galleryItems).map((item) => item.querySelector('img').getAttribute('src'));
+      let currentIndex = 0;
+
+      function updateModal() {
+        modalImgWrap.classList.remove('zoomed');
+        modalImg.src = images[currentIndex];
+        modalImg.alt = `Скриншот ${currentIndex + 1}`;
+        modalCounter.textContent = `${currentIndex + 1} / ${images.length}`;
+      }
+
+      function openModal(idx) {
+        currentIndex = idx;
+        updateModal();
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        modalClose.focus({ preventScroll: true });
+      }
+
+      function closeModal() {
+        modalOverlay.classList.remove('active');
+        modalImgWrap.classList.remove('zoomed');
+        document.body.style.overflow = '';
+      }
+
+      function nextImage() {
+        currentIndex = (currentIndex + 1) % images.length;
+        updateModal();
+      }
+
+      function prevImage() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        updateModal();
+      }
+
+      modalImgWrap.addEventListener('click', () => {
+        modalImgWrap.classList.toggle('zoomed');
+      });
+
+      galleryItems.forEach((item, i) => {
+        item.addEventListener('click', () => openModal(i));
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(i);
+          }
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalNext.addEventListener('click', nextImage);
+      modalPrev.addEventListener('click', prevImage);
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+
+      const guideOverlay = document.getElementById('guideOverlay');
+      const openGuideBtn = document.getElementById('openGuideBtn');
+      const guideClose = document.getElementById('guideClose');
+      const guideDone = document.getElementById('guideDone');
+
+      function openGuide() {
+        guideOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeGuide() {
+        guideOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (openGuideBtn) openGuideBtn.addEventListener('click', openGuide);
+      if (guideClose) guideClose.addEventListener('click', closeGuide);
+      if (guideDone) guideDone.addEventListener('click', closeGuide);
+
+      guideOverlay.addEventListener('click', (e) => {
+        if (e.target === guideOverlay) closeGuide();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (modalOverlay.classList.contains('active')) {
+          if (e.key === 'Escape') closeModal();
+          if (e.key === 'ArrowRight') nextImage();
+          if (e.key === 'ArrowLeft') prevImage();
+        } else if (guideOverlay.classList.contains('active') && e.key === 'Escape') {
+          closeGuide();
+        }
+      });
+
+      let startX = 0;
+      let startY = 0;
+      modalOverlay.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+        startY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      modalOverlay.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - startX;
+        const dy = e.changedTouches[0].screenY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextImage();
+          else prevImage();
+        }
+      }, { passive: true });
     })();
-</script>
+  </script>
 </body>
+
 </html>
